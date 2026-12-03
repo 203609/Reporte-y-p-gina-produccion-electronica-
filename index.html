@@ -924,6 +924,7 @@
             <button type="button" class="boton-seccion" data-panel="multisim" aria-controls="multisim" aria-pressed="false">Multisim</button>
             <button type="button" class="boton-seccion" data-panel="altium" aria-controls="altium" aria-pressed="false">Altium Designer</button>
             <button type="button" class="boton-seccion" data-panel="soldadura" aria-controls="soldadura" aria-pressed="false">Soldadura</button>
+            <button type="button" class="boton-seccion" data-panel="proyecto-final" aria-controls="proyecto-final" aria-pressed="false">Proyecto final</button>
 </nav>
         </aside>
 
@@ -3730,6 +3731,58 @@
         </figure>
     </section>
 </section>
+<section id="proyecto-final" class="panel" aria-labelledby="titulo-control" hidden>
+    <div class="titulo-seccion">
+        <span>Proyecto final</span>
+        <h2 id="titulo-control" tabindex="-1">Control de videojuegos con ESP32</h2>
+    </div>
+    <p>Diseñamos en Altium una placa para reunir una cruceta, botones de acción y dos joysticks en un mismo control. Al ensamblar el prototipo adaptamos la conexión a la ESP32 que teníamos disponible. Con ese montaje comprobamos la respuesta de los pulsadores.</p>
+
+    <section id="control-diseno" class="tema" data-indice="1. Diseño del circuito">
+        <h3 tabindex="-1">1. Diseño del circuito</h3>
+        <p>En el esquemático distribuimos las entradas en dos grupos. Los doce pulsadores generan señales digitales. Cada entrada se mantiene a 3.3 V mediante una resistencia de 10 kΩ y pasa a tierra al pulsar el botón. La cruceta ocupa el lado izquierdo y los botones A, B, X e Y, el derecho. En el centro ubicamos START, SELECT, CAPTURA y el pulsador identificado como X21.</p>
+        <p>Para cada joystick previmos dos entradas analógicas, una por eje, y una entrada digital para el clic. Cada una de las cuatro líneas de los ejes lleva un capacitor de 100 nF a tierra. También dejamos cuatro conectores de dos pines para señales externas.</p>
+        <p><a href="proyecto-final/esquematico.pdf">Ver el esquemático completo (PDF)</a> · <a href="proyecto-final/diseno-altium.zip">Descargar el esquemático y la PCB editables en Altium (ZIP)</a></p>
+    </section>
+    <section id="control-placa" class="tema" data-indice="2. De Altium a la placa física">
+        <h3 tabindex="-1">2. De Altium a la placa física</h3>
+        <p>En la placa fabricada se puede seguir la distribución del esquemático por la serigrafía. Las dos hileras centrales corresponden a la ESP32-DevKitC-32E prevista en el diseño. Las posiciones U1 y U2, en las esquinas inferiores, corresponden a los joysticks.</p>
+        <figure class="imagen-avance">
+            <a href="proyecto-final/pcb.jpg"><img src="proyecto-final/pcb.jpg" alt="PCB roja antes del montaje, con los nombres de los botones y las huellas de la ESP32 y los joysticks." loading="lazy" decoding="async"></a>
+            <figcaption>Placa recibida antes de soldar. La serigrafía permite identificar cada entrada durante el montaje.</figcaption>
+        </figure>
+        <p>El reporte de reglas de Altium del 2 de diciembre registró cero conexiones pendientes de ruteo y siete incidencias. Una corresponde a la separación entre una pista inferior y el pad J3_6 de START. Las otras seis corresponden a la serigrafía junto a los pads de U1 y U2. Su corrección queda pendiente de confirmar.</p>
+    </section>
+    <section id="control-montaje" class="tema" data-indice="3. Montaje y adaptación a 30 pines">
+        <h3 tabindex="-1">3. Montaje y adaptación a 30 pines</h3>
+        <p>Soldamos los pulsadores, las resistencias y los capacitores. La ESP32-DevKitC-32E prevista no llegó a tiempo, así que soldamos tiras de pines en la huella central y usamos cables jumper para llevar cada señal a una ESP32 de 30 pines.</p>
+        <figure class="imagen-avance">
+            <a href="proyecto-final/montaje.jpg"><img src="proyecto-final/montaje.jpg" alt="Componentes soldados y módulos de joystick colocados sobre U1 y U2." loading="lazy" decoding="async"></a>
+            <figcaption>Distribución de los componentes con los joysticks presentados en su posición antes de soldarlos.</figcaption>
+        </figure>
+        <figure class="imagen-avance">
+            <a href="proyecto-final/esp32.jpg"><img src="proyecto-final/esp32.jpg" alt="Reverso de la tarjeta negra con la inscripción ESP32 DEVKIT_C." loading="lazy" decoding="async"></a>
+            <figcaption>Tarjeta de 30 pines utilizada en el prototipo.</figcaption>
+        </figure>
+        <figure class="imagen-avance">
+            <a href="proyecto-final/jumpers.jpg"><img src="proyecto-final/jumpers.jpg" alt="Cables jumper conectados a las dos hileras centrales de la PCB roja." loading="lazy" decoding="async"></a>
+            <figcaption>Cableado de las señales en la placa durante las pruebas de los botones.</figcaption>
+        </figure>
+    </section>
+    <section id="control-cableado" class="tema" data-indice="4. Correspondencia de pines">
+        <h3 tabindex="-1">4. Correspondencia de pines</h3>
+        <p>Para cablear el control seguimos el diagrama desde la cara de componentes, con los joysticks hacia nosotros. Por ejemplo, llevamos la señal START desde J3_6 hasta D21 y la señal del eje X derecho desde J2_5 hasta D34. Conectamos J2_1 a 3V3 y J2_14 a GND. Para DB1 llevamos un cable adicional desde J3_14 hasta el contacto GPIO0 del botón BOOT.</p>
+        <figure class="imagen-avance">
+            <a href="proyecto-final/cableado.png"><img src="proyecto-final/cableado.png" alt="Diagrama de correspondencia entre los conectores J2 y J3, las funciones del control y las etiquetas de la ESP32." loading="lazy" decoding="async"></a>
+            <figcaption>Mapa utilizado para conectar la PCB a la ESP32 de 30 pines. La imagen se puede abrir a tamaño completo.</figcaption>
+        </figure>
+    </section>
+    <section id="control-pruebas" class="tema" data-indice="5. Pruebas del prototipo">
+        <h3 tabindex="-1">5. Pruebas del prototipo</h3>
+        <p><strong>Botones.</strong> Comprobamos que los pulsadores responden con la ESP32 conectada por jumpers.</p>
+        <p><strong>Joysticks.</strong> Queda pendiente soldar los dos módulos y comprobar por separado el movimiento horizontal, el movimiento vertical y el clic de cada uno.</p>
+    </section>
+</section>
 </main>
 
         <!-- ÍNDICE DERECHO: SE GENERA SEGÚN LA SECCIÓN -->
@@ -3763,7 +3816,8 @@
             cnc: "CNC",
             multisim: "Multisim",
             altium: "Altium Designer",
-            soldadura: "Soldadura"
+            soldadura: "Soldadura",
+            "proyecto-final": "Proyecto final"
             
         };
 
