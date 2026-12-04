@@ -864,8 +864,6 @@
     
 /* Imágenes grandes y consulta de detalle */
 @media (min-width:1200px){.estructura{grid-template-columns:190px minmax(0,1150px) 220px;max-width:1680px;}}
-#multisim .imagen-avance,#altium .imagen-avance{max-width:none;width:100%;margin:28px 0;}
-#multisim .imagen-avance img,#altium .imagen-avance img{width:100%;max-width:none;height:auto;max-height:none;object-fit:contain;}
 main figure a:has(img){cursor:zoom-in;}
 #altium .tema{margin-bottom:42px;}
 .altium-tabla{overflow-x:auto;margin:20px 0;}
@@ -889,8 +887,6 @@ main figure a:has(img){cursor:zoom-in;}
 .altium-procedimiento ol{padding-left:22px;margin:0}
 .altium-procedimiento li{margin:9px 0;line-height:1.75}
 .altium-procedimiento li::marker{font-weight:bold;color:var(--acento)}
-#multisim .imagen-avance,#altium .imagen-avance{width:100%;max-width:none;padding:5px;margin:28px 0}
-#multisim .imagen-avance img,#altium .imagen-avance img{width:100%;height:auto;max-width:none;max-height:none}
 /* Diseño único permanente. El índice y el contenido comparten la misma columna física. */
 .estructura{display:grid;grid-template-columns:170px minmax(0,1fr);max-width:1800px;gap:20px;align-items:start}
 .estructura>.menu-secciones{grid-area:auto;grid-column:1;grid-row:1}
@@ -899,11 +895,12 @@ main figure a:has(img){cursor:zoom-in;}
 .columna-principal>main{width:100%;min-width:0;grid-area:auto}
 .columna-principal .indice ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr));gap:3px 8px}
 .columna-principal .indice li+li{margin:0}
-main .panel .imagen-avance,main .panel .mods-captura{width:100%;max-width:none;padding:5px;margin:28px 0}
-main .panel .imagen-avance img,main .panel .mods-captura img,main .panel .captura img{width:100%;height:auto;max-width:none;max-height:none;object-fit:contain}
-/* Capturas de simulación y diseño a escala intermedia; ampliación disponible al pulsar. */
-main #multisim .imagen-avance,main #altium .imagen-avance{width:100%;max-width:850px;margin:26px auto;padding:10px}
-main #multisim .imagen-avance img,main #altium .imagen-avance img{width:100%;height:auto;max-height:620px;object-fit:contain}
+/* Tamaño intermedio uniforme para fotografías y capturas de todos los apartados. */
+main .panel .imagen-avance,main .panel .mods-captura,main .panel .captura{width:100%;max-width:850px;margin:26px auto;padding:10px}
+main .panel .imagen-avance img,main .panel .mods-captura img,main .panel .captura img{display:block;width:100%;height:auto;max-width:100%;max-height:620px;object-fit:contain;margin:auto}
+main .panel .dos-columnas .captura,main .panel .componentes-soldadura .captura{margin:0 auto}
+main .panel .componentes-soldadura img{max-height:190px}
+main .panel .herramientas-soldadura img{max-height:210px}
 main .panel .tema{margin-bottom:42px}
 main .panel .dos-columnas>*{min-width:0}
 main .panel .perfil{scroll-margin-top:24px}
@@ -916,7 +913,7 @@ main .panel .perfil{scroll-margin-top:24px}
  .estructura>.menu-secciones{grid-column:1;grid-row:1}
  .columna-principal{grid-column:1;grid-row:2}
  .columna-principal .indice ol{grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr))}
- main #multisim .imagen-avance,main #altium .imagen-avance{padding:5px}
+ main .panel .imagen-avance,main .panel .mods-captura,main .panel .captura{padding:5px}
 }
 @media(max-width:480px){.altium-procedimiento{padding:14px}.altium-flujo a{font-size:14px}}
 
