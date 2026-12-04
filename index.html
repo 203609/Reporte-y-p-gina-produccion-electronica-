@@ -917,6 +917,15 @@ main .panel .perfil{scroll-margin-top:24px}
 }
 @media(max-width:480px){.altium-procedimiento{padding:14px}.altium-flujo a{font-size:14px}}
 
+
+/* Capturas compactas en KiCad, Soldadura y Proyecto final. */
+#kicad,#soldadura,#proyecto-final{--foto-ancho:540px;--foto-alto:400px}
+main :is(#kicad,#soldadura,#proyecto-final) :is(.imagen-avance,.captura,.mods-captura){width:min(100%,var(--foto-ancho));max-width:var(--foto-ancho);margin:22px auto;padding:8px}
+main :is(#kicad,#soldadura,#proyecto-final) figure img{display:block;width:auto;max-width:100%;height:auto;max-height:var(--foto-alto);object-fit:contain;margin-inline:auto}
+main :is(#kicad,#soldadura,#proyecto-final) .dos-columnas .captura{margin:0 auto}
+main #soldadura .herramientas-soldadura img{max-height:210px}
+main #soldadura .componentes-soldadura img{max-height:190px}
+
 </style>
 </head>
 
