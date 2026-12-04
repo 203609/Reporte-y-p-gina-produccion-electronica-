@@ -891,22 +891,33 @@ main figure a:has(img){cursor:zoom-in;}
 .altium-procedimiento li::marker{font-weight:bold;color:var(--acento)}
 #multisim .imagen-avance,#altium .imagen-avance{width:100%;max-width:none;padding:5px;margin:28px 0}
 #multisim .imagen-avance img,#altium .imagen-avance img{width:100%;height:auto;max-width:none;max-height:none}
-/* Diseño común de todos los apartados: menú lateral, índice superior y área amplia */
-@media(min-width:851px){
- .estructura{grid-template-columns:170px minmax(0,1fr);max-width:1800px;gap:20px}
- .estructura .indice{grid-column:2;grid-row:1;position:static;max-height:none;min-width:0}
- .estructura main{grid-column:2;grid-row:2}
- .estructura .menu-secciones{grid-column:1;grid-row:1/span 2}
-}
-.estructura .indice ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr));gap:3px 8px}
-.estructura .indice li+li{margin:0}
-main .panel .imagen-avance, main .panel .mods-captura{width:100%;max-width:none;padding:5px;margin:28px 0}
+/* Diseño único permanente. El índice y el contenido comparten la misma columna física. */
+.estructura{display:grid;grid-template-columns:170px minmax(0,1fr);max-width:1800px;gap:20px;align-items:start}
+.estructura>.menu-secciones{grid-area:auto;grid-column:1;grid-row:1}
+.columna-principal{grid-column:2;grid-row:1;display:flex;flex-direction:column;gap:20px;min-width:0;width:100%}
+.columna-principal>.indice{position:static;max-height:none;overflow:visible;width:100%;min-width:0;scroll-margin-top:20px}
+.columna-principal>main{width:100%;min-width:0;grid-area:auto}
+.columna-principal .indice ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr));gap:3px 8px}
+.columna-principal .indice li+li{margin:0}
+main .panel .imagen-avance,main .panel .mods-captura{width:100%;max-width:none;padding:5px;margin:28px 0}
 main .panel .imagen-avance img,main .panel .mods-captura img,main .panel .captura img{width:100%;height:auto;max-width:none;max-height:none;object-fit:contain}
+/* Capturas de simulación y diseño a escala intermedia; ampliación disponible al pulsar. */
+main #multisim .imagen-avance,main #altium .imagen-avance{width:100%;max-width:850px;margin:26px auto;padding:10px}
+main #multisim .imagen-avance img,main #altium .imagen-avance img{width:100%;height:auto;max-height:620px;object-fit:contain}
 main .panel .tema{margin-bottom:42px}
 main .panel .dos-columnas>*{min-width:0}
 main .panel .perfil{scroll-margin-top:24px}
-@media(min-width:851px){#integrantes .perfiles-equipo{grid-template-columns:repeat(3,minmax(0,1fr))}#integrantes .perfiles-equipo>.perfil,#integrantes .perfiles-equipo>.perfil:last-child:nth-child(odd){grid-column:auto}}
-@media(max-width:850px){.estructura .indice{grid-column:1;grid-row:2}.estructura main{grid-column:1;grid-row:3}.estructura .menu-secciones{grid-column:1;grid-row:1}.estructura .indice ol{grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr))}}
+@media(min-width:851px){
+ #integrantes .perfiles-equipo{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #integrantes .perfiles-equipo>.perfil,#integrantes .perfiles-equipo>.perfil:last-child:nth-child(odd){grid-column:auto}
+}
+@media(max-width:850px){
+ .estructura{grid-template-columns:minmax(0,1fr)}
+ .estructura>.menu-secciones{grid-column:1;grid-row:1}
+ .columna-principal{grid-column:1;grid-row:2}
+ .columna-principal .indice ol{grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr))}
+ main #multisim .imagen-avance,main #altium .imagen-avance{padding:5px}
+}
 @media(max-width:480px){.altium-procedimiento{padding:14px}.altium-flujo a{font-size:14px}}
 
 </style>
@@ -976,7 +987,18 @@ main .panel .perfil{scroll-margin-top:24px}
 </nav>
         </aside>
 
-        <!-- CONTENIDO CENTRAL -->
+        <!-- COLUMNA PRINCIPAL: ÍNDICE SUPERIOR Y CONTENIDO -->
+        <div class="columna-principal">
+        <!-- ÍNDICE SUPERIOR: SE GENERA SEGÚN LA SECCIÓN -->
+        <aside class="indice">
+            <h2 id="titulo-indice">Apartados · KiCad</h2>
+            <nav aria-labelledby="titulo-indice">
+                <ol id="lista-indice"></ol>
+            </nav>
+            <p id="indice-vacio" class="indice-vacio" hidden>
+                Todavía no hay apartados publicados.
+            </p>
+        </aside>
         <main>
 <!-- SECCIÓN INTEGRANTES -->
 <section
@@ -3647,17 +3669,7 @@ main .panel .perfil{scroll-margin-top:24px}
     </section>
 </section>
 </main>
-
-        <!-- ÍNDICE DERECHO: SE GENERA SEGÚN LA SECCIÓN -->
-        <aside class="indice">
-            <h2 id="titulo-indice">Apartados · KiCad</h2>
-            <nav aria-labelledby="titulo-indice">
-                <ol id="lista-indice"></ol>
-            </nav>
-            <p id="indice-vacio" class="indice-vacio" hidden>
-                Todavía no hay apartados publicados.
-            </p>
-        </aside>
+        </div>
     </div>
 
     <footer>
@@ -3787,7 +3799,8 @@ main .panel .perfil{scroll-margin-top:24px}
                     "(prefers-reduced-motion: reduce)"
                 ).matches;
 
-                destino.scrollIntoView({
+                const objetivo = destino === panel ? document.querySelector(".columna-principal > .indice") : destino;
+                objetivo.scrollIntoView({
                     behavior: reducirMovimiento ? "auto" : "smooth",
                     block: "start"
                 });
