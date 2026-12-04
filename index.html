@@ -3779,7 +3779,23 @@
     </section>
     <section id="control-pruebas" class="tema" data-indice="5. Pruebas del prototipo">
         <h3 tabindex="-1">5. Pruebas del prototipo</h3>
-        <p><strong>Botones.</strong> Comprobamos que los pulsadores responden con la ESP32 conectada por jumpers.</p>
+        <h4>Prueba de los botones en Windows</h4>
+        <p>Con la PCB conectada a la ESP32 mediante jumpers, comprobamos si Windows registraba las pulsaciones del control.</p>
+        <ol>
+            <li>Abrimos <strong>Ejecutar</strong> con <kbd>Windows</kbd> + <kbd>R</kbd>, escribimos <code>joy.cpl</code> y presionamos <kbd>Enter</kbd>.</li>
+            <li>Seleccionamos el control en la lista y abrimos <strong>Propiedades</strong>.</li>
+            <li>Presionamos los botones de la PCB uno por uno y observamos el indicador correspondiente en pantalla. Windows registró las pulsaciones durante la prueba.</li>
+        </ol>
+        <figure class="imagen-avance">
+            <img src="proyecto-final/ejecutar-joy-cpl.png" alt="Ventana Ejecutar de Windows con el comando joy.cpl en el campo Abrir." loading="lazy">
+            <figcaption>Acceso al panel de dispositivos de juego desde Windows.</figcaption>
+        </figure>
+        <figure class="imagen-avance">
+            <video controls playsinline preload="metadata" style="display:block;max-width:100%;max-height:70vh;margin:auto" aria-label="Prueba de los pulsadores del control en Windows">
+                <source src="proyecto-final/prueba-botones.mp4" type="video/mp4">
+            </video>
+            <figcaption>La PCB y el panel de prueba de Windows durante la comprobación de los botones. <a href="proyecto-final/prueba-botones.mp4">Abrir video</a></figcaption>
+        </figure>
         <p><strong>Joysticks.</strong> Queda pendiente soldar los dos módulos y comprobar por separado el movimiento horizontal, el movimiento vertical y el clic de cada uno.</p>
     </section>
 </section>
