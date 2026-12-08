@@ -3611,7 +3611,7 @@ main #soldadura .componentes-soldadura img{max-height:190px}
         <span>Proyecto final</span>
         <h2 id="titulo-control" tabindex="-1">Control de videojuegos con ESP32</h2>
     </div>
-    <p>Diseñamos en Altium una placa para reunir una cruceta, botones de acción y dos joysticks en un mismo control. Al ensamblar el prototipo adaptamos la conexión a la ESP32 que teníamos disponible. Con ese montaje comprobamos la respuesta de los pulsadores.</p>
+    <p>Diseñamos en Altium una placa para reunir una cruceta, botones de acción y dos joysticks en un mismo control. Al ensamblar el prototipo adaptamos la conexión a la ESP32 que teníamos disponible. Con ese montaje comprobamos la respuesta de los pulsadores. Completamos la documentación con el diseño de la carcasa, el montaje físico y los resultados alcanzados en esta entrega.</p>
 
     <section id="control-diseno" class="tema" data-indice="1. Diseño del circuito">
         <h3 tabindex="-1">1. Diseño del circuito</h3>
@@ -3671,7 +3671,60 @@ main #soldadura .componentes-soldadura img{max-height:190px}
             </video>
             <figcaption>La PCB y el panel de prueba de Windows durante la comprobación de los botones. <a href="proyecto-final/prueba-botones.mp4">Abrir video</a></figcaption>
         </figure>
-        <p><strong>Joysticks.</strong> Queda pendiente soldar los dos módulos y comprobar por separado el movimiento horizontal, el movimiento vertical y el clic de cada uno.</p>
+        <p><strong>Joysticks.</strong> Durante la adaptación revisamos sus conexiones por problemas de calentamiento. Tras corregir el cableado, dejamos de detectar el cortocircuito reportado inicialmente. La validación completa de los ejes y del clic de ambos joysticks sigue pendiente; la fotografía del ensamble no confirma su funcionamiento.</p>
+    </section>
+    <section id="control-carcasa" class="tema" data-indice="6. Carcasa y ensamble final">
+        <h3 tabindex="-1">6. Carcasa y ensamble final</h3>
+        <p>Diseñamos una carcasa para alojar la PCB y mantener accesibles los botones. El despiece muestra la tapa superior, la placa electrónica, el marco interior y la base. Los orificios de la tapa siguen la distribución de los pulsadores y las aberturas centrales permiten sacar el cableado de adaptación hacia la ESP32 externa.</p>
+        <figure class="imagen-avance">
+            <a href="proyecto-final/carcasa-despiece.jpg" target="_blank" rel="noopener"><img src="proyecto-final/carcasa-despiece.jpg" alt="Vista explosionada del diseño de la carcasa: tapa perforada, PCB, marco interior y base." loading="lazy" decoding="async" width="1400" height="1000"></a>
+            <figcaption>Diseño de la carcasa en vista explosionada. La separación entre piezas permite entender el orden del ensamble; corresponde al modelo digital.</figcaption>
+        </figure>
+        <p>Fabricamos la carcasa mediante impresión 3D y montamos la placa bajo la tapa. En el prototipo físico se observan cuatro botones azules a la izquierda, cuatro amarillos a la derecha y un botón azul inferior. Las aberturas centrales dejan accesibles otros pulsadores y el conjunto de cables. Cuatro fijaciones en las esquinas mantienen cerrado el ensamble.</p>
+        <figure class="imagen-avance">
+            <a href="proyecto-final/control-ensamblado.jpg" target="_blank" rel="noopener"><img src="proyecto-final/control-ensamblado.jpg" alt="Prototipo del control con carcasa roja impresa en 3D, botones azules y amarillos, cuatro fijaciones y cables saliendo por el centro." loading="lazy" decoding="async" width="1152" height="1536"></a>
+            <figcaption>Montaje físico presentado en la entrega final. El cableado central permanece expuesto para la conexión de la tarjeta externa.</figcaption>
+        </figure>
+        <p>El modelo digital permite explicar la distribución interna y la fotografía documenta el resultado fabricado. La integración mecánica conserva acceso al cableado para revisión y mantenimiento; el acomodo definitivo de los cables y la integración de los joysticks quedan como mejoras del prototipo.</p>
+    </section>
+    <section id="control-resultados" class="tema" data-indice="7. Resultados obtenidos">
+        <h3 tabindex="-1">7. Resultados obtenidos</h3>
+        <p>Integramos el diseño electrónico, la placa fabricada, la soldadura, la adaptación a la ESP32 disponible y la carcasa impresa en un prototipo de control. Distinguimos los resultados documentados de las verificaciones que todavía faltan.</p>
+        <div class="altium-tabla">
+            <table>
+                <caption>Resultados y alcance de la entrega final</caption>
+                <thead><tr><th scope="col">Etapa</th><th scope="col">Resultado documentado</th><th scope="col">Estado</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">Diseño electrónico</th><td>Esquemático y PCB editables en Altium; placa física fabricada.</td><td>Realizado. La corrección de las siete incidencias del DRC sigue sin confirmarse.</td></tr>
+                    <tr><th scope="row">Montaje electrónico</th><td>Componentes soldados y conexión por jumpers a la ESP32 de 30 pines.</td><td>Montaje documentado.</td></tr>
+                    <tr><th scope="row">Botones</th><td>Respuesta de pulsadores registrada en Windows y mostrada en el video del apartado de pruebas.</td><td>Prueba documentada en el montaje de ensayo; falta registrar una repetición con la carcasa cerrada.</td></tr>
+                    <tr><th scope="row">Carcasa</th><td>Despiece digital y fotografía del control con tapa roja, botones y fijaciones.</td><td>Fabricación y ensamble físico documentados.</td></tr>
+                    <tr><th scope="row">Joysticks</th><td>Revisión del cableado durante la adaptación.</td><td>Pendiente validar los cuatro ejes y los dos clics.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>El principal resultado fue llevar el circuito desde el diseño hasta un prototipo físico con carcasa y una prueba registrada de pulsadores. La adaptación mostró la importancia de comparar las huellas y la distribución real de pines antes de soldar. El cierre de esta documentación no equivale a una validación completa de todas las funciones del control.</p>
+    </section>
+    <section id="control-documentacion" class="tema" data-indice="8. Documentación final y conclusiones">
+        <h3 tabindex="-1">8. Documentación final y conclusiones</h3>
+        <p>Reunimos los archivos de diseño y las evidencias de fabricación, conexión, pruebas y ensamble para dar seguimiento al proyecto desde el esquemático hasta el prototipo presentado.</p>
+        <ul>
+            <li><a href="proyecto-final/esquematico.pdf">Esquemático completo en PDF</a>: referencia de componentes y conexiones.</li>
+            <li><a href="proyecto-final/diseno-altium.zip">Proyecto editable de Altium en ZIP</a>: esquemático y PCB para futuras revisiones.</li>
+            <li><a href="#control-montaje">Montaje y adaptación</a> y <a href="proyecto-final/cableado.png">diagrama de correspondencia de pines</a>: registro de la conexión a la tarjeta utilizada.</li>
+            <li><a href="proyecto-final/prueba-botones.mp4">Video de prueba de los botones</a>: evidencia del ensayo realizado en Windows.</li>
+            <li><a href="proyecto-final/carcasa-despiece.jpg">Despiece de la carcasa</a> y <a href="proyecto-final/control-ensamblado.jpg">fotografía del ensamble final</a>: documentación del diseño mecánico y del resultado físico.</li>
+        </ul>
+        <h4>Conclusión del proyecto</h4>
+        <p>Aplicamos el flujo de producción electrónica al diseñar la tarjeta, montar sus componentes y adaptar el circuito al hardware disponible. La carcasa permitió reunir las piezas y presentar los botones en una superficie común. Aprendimos que la integración depende tanto del circuito como de la compatibilidad de los conectores, las alturas de los componentes y el espacio para el cableado.</p>
+        <h4>Verificaciones para la siguiente revisión</h4>
+        <ol>
+            <li>Revisar las incidencias del DRC y conservar un reporte actualizado de la PCB.</li>
+            <li>Comprobar por separado cada eje y clic de los joysticks, registrando su respuesta y cualquier calentamiento anormal.</li>
+            <li>Repetir la prueba de todos los botones con el ensamble cerrado para verificar que la tapa no limite su recorrido.</li>
+            <li>Ordenar y sujetar los cables, revisar la fijación de la tarjeta externa y documentar la versión del firmware utilizada.</li>
+        </ol>
+        <p><small>Documentación de cierre actualizada el 8 de diciembre de 2026.</small></p>
     </section>
 </section>
 </main>
